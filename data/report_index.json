@@ -4461,5 +4461,25 @@
             "us_treasury_30y_weight": 40.0,
             "dc_irp_cash_weight": 20.0
         }
+    },
+    "2026-12-08 09:20.html": {
+        "date": "2026-12-08",
+        "summary": "VIX 23.26 급등 및 미 국채 10년물 5.00% 진입에 따른 위험자산 축소 및 현금·미국채 30년 중심 방어 포트폴리오 구축",
+        "portfolio_a": {
+            "kospi200_lev_weight": 0.0,
+            "kospi200_inv_weight": 15.0,
+            "kosdaq150_lev_weight": 0.0,
+            "kosdaq150_inv_weight": 0.0,
+            "nasdaq100_lev_weight": 0.0,
+            "nasdaq100_inv_weight": 15.0,
+            "cash_weight": 70.0
+        },
+        "portfolio_b": {
+            "kospi200_weight": 10.0,
+            "kosdaq150_weight": 0.0,
+            "nasdaq100_weight": 30.0,
+            "us_treasury_30y_weight": 40.0,
+            "dc_irp_cash_weight": 20.0
+        }
     }
 }
