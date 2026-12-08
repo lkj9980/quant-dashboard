@@ -4501,5 +4501,25 @@
             "us_treasury_30y_weight": 30.0,
             "dc_irp_cash_weight": 15.0
         }
+    },
+    "2026-12-09 07:01.html": {
+        "date": "2026-12-09",
+        "summary": "국내 증시 폭발적 변곡점 상방 돌파 및 VIX 안정화에 맞춘 레버리지/위험자산 70% 적극 배분과 미국채 30년(5.37%) 고금리 락인 전략",
+        "portfolio_a": {
+            "kospi200_lev_weight": 30.0,
+            "kospi200_inv_weight": 0.0,
+            "kosdaq150_lev_weight": 20.0,
+            "kosdaq150_inv_weight": 0.0,
+            "nasdaq100_lev_weight": 20.0,
+            "nasdaq100_inv_weight": 0.0,
+            "cash_weight": 30.0
+        },
+        "portfolio_b": {
+            "kospi200_weight": 25.0,
+            "kosdaq150_weight": 15.0,
+            "nasdaq100_weight": 30.0,
+            "us_treasury_30y_weight": 20.0,
+            "dc_irp_cash_weight": 10.0
+        }
     }
 }
