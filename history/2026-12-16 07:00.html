@@ -1,0 +1,329 @@
+# 공통 HTML 템플릿
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Quant Dashboard - 2026-12-16</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 sm:p-6 max-w-5xl mx-auto">
+    <!-- Top Title Area -->
+    <header class="mb-5 mt-2 flex justify-between items-center flex-wrap gap-3">
+        <div>
+            <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-900">계좌별 맞춤 포트폴리오 전략</h1>
+            <p class="text-xs text-slate-500 mt-0.5">최신 매크로 시황 및 실시간 퀀트 분석 결과 (2026-08-25)</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleChartSection()" class="text-xs bg-indigo-600 text-white hover:bg-indigo-700 px-3 py-2 rounded-xl font-bold transition shadow-sm">차트</button>
+            <button onclick="toggleDebug()" class="text-xs bg-slate-800 text-slate-200 hover:bg-slate-700 px-3 py-2 rounded-xl font-bold transition shadow-sm">디버그</button>
+            <a href="../index.html" class="text-xs bg-slate-200 hover:bg-slate-300 px-3 py-2 rounded-xl font-bold transition shadow-sm">메인으로</a>
+        </div>
+    </header>
+  
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="space-y-5">
+        
+        <!-- 디버그 뷰어 박스 -->
+        <div id="debug-view" class="hidden" style="background: #1e293b; color: #38bdf8; padding: 12px; margin-bottom: 12px; font-family: monospace; font-size: 11px; border-radius: 12px; white-space: pre-wrap; max-height: 140px; overflow-y: auto;">디버그 대기 중...</div>
+        
+        <div id="charts-container-section" class="space-y-3 transition-all">
+
+            <!-- 여유롭고 정돈된 제어 패널 -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-gray-100 flex justify-between items-center flex-wrap gap-2">
+                <!-- 2. 조회 기간 설정 영역 -->
+                <span class="text-xs font-bold text-slate-500">📅 조회 기간 설정</span>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="setPeriod(20)" id="btn-20" class="text-xs px-3.5 py-1.5 rounded-xl bg-blue-600 text-white font-bold transition shadow-sm">최근 20일</button>
+                    <button onclick="setPeriod(60)" id="btn-60" class="text-xs px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 font-semibold transition">최근 60일</button>
+                    <button onclick="setPeriod(999)" id="btn-all" class="text-xs px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 font-semibold transition">전체 보기</button>
+                </div>
+            </div>
+
+            <!-- 차트 4개 그리드 레이아웃 (공백 원천 차단형 높이 고정 적용) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                
+                <!-- 1. 국내 증시 -->
+                <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-gray-100 flex flex-col" style="height: 235px;">
+                    <div class="flex justify-between items-center flex-wrap gap-1 mb-2">
+                        <h2 class="text-xs font-bold text-slate-700">📈 국내 증시</h2>
+                        <div id="chips-domestic" class="flex items-center gap-1"></div>
+                    </div>
+                    <div class="relative w-full flex-grow">
+                        <canvas id="chartDomestic" class="absolute inset-0 w-full h-full"></canvas>
+                    </div>
+                </div>
+
+                <!-- 2. 글로벌 증시 -->
+                <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-gray-100 flex flex-col" style="height: 235px;">
+                    <div class="flex justify-between items-center flex-wrap gap-1 mb-2">
+                        <h2 class="text-xs font-bold text-slate-700">📈 글로벌 증시</h2>
+                        <div id="chips-global" class="flex items-center gap-1"></div>
+                    </div>
+                    <div class="relative w-full flex-grow">
+                        <canvas id="chartGlobal" class="absolute inset-0 w-full h-full"></canvas>
+                    </div>
+                </div>
+
+                <!-- 3. 환율 및 국채 금리 (보조축) -->
+                <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-gray-100 flex flex-col" style="height: 235px;">
+                    <div class="flex justify-between items-center flex-wrap gap-1 mb-2">
+                        <h2 class="text-xs font-bold text-slate-700">📈 환율 및 국채 금리 (보조축)</h2>
+                        <div id="chips-macro" class="flex items-center gap-1"></div>
+                    </div>
+                    <div class="relative w-full flex-grow">
+                        <canvas id="chartMacro" class="absolute inset-0 w-full h-full"></canvas>
+                    </div>
+                </div>
+                
+                <!-- 4. 원자재 및 변동성 (보조축) -->
+                <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-gray-100 flex flex-col" style="height: 235px;">
+                    <div class="flex justify-between items-center flex-wrap gap-1 mb-2">
+                        <h2 class="text-xs font-bold text-slate-700">📈 원자재 및 변동성 (보조축)</h2>
+                        <div id="chips-commodity" class="flex items-center gap-1"></div>
+                    </div>
+                    <div class="relative w-full flex-grow">
+                        <canvas id="chartCommodity" class="absolute inset-0 w-full h-full"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- AI가 생성한 카드 영역 (본문) -->
+        <div>
+            <div class="max-w-5xl mx-auto space-y-4 font-sans text-gray-800">
+
+  <!-- 카드 1: 오늘의 매크로 변곡점 한 줄 요약 -->
+  <div class="bg-white rounded-2xl p-5 shadow-sm mb-4 border border-gray-100">
+    <div class="flex items-center space-x-2 mb-2">
+      <span class="inline-block w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+      <span class="text-xs font-bold text-red-600 tracking-wider uppercase">Quant Macro Inflection Point</span>
+    </div>
+    <blockquote class="text-lg font-semibold text-gray-900 border-l-4 border-red-500 pl-4 py-1 bg-red-50/50 rounded-r-lg">
+      VIX 25.40 돌파와 환율 1,339원대 상승이 맞물린 전형적인 리스크 오프 변곡점입니다. 지수 하락 압력이 가중되는 구간이므로 일반계좌는 인버스 헷지와 현금 비중 확대로 자산을 방어하고, 퇴직연금은 미 국채 30년 고금리(5.24%) 구간을 활용해 안전자산 채권 입지를 구축해야 합니다.
+    </blockquote>
+  </div>
+
+  <!-- 카드 2: 실시간 주요 지표 현황판 -->
+  <div class="bg-white rounded-2xl p-5 shadow-sm mb-4 border border-gray-100">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-base font-bold text-gray-900">실시간 글로벌 매크로 현황판</h3>
+      <span class="text-xs text-gray-400">yfinance 정량 데이터 기반</span>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+        <div class="text-xs text-gray-500 mb-1">코스피 / 코스닥</div>
+        <div class="text-sm font-bold text-gray-900">5,010.04 <span class="text-xs text-red-500">(-2.17%)</span></div>
+        <div class="text-xs text-gray-700 mt-0.5">740.52 <span class="text-xs text-green-600">(+1.44%)</span></div>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+        <div class="text-xs text-gray-500 mb-1">S&P 500 / 나스닥</div>
+        <div class="text-sm font-bold text-gray-900">6,893.46 <span class="text-xs text-red-500">(-1.30%)</span></div>
+        <div class="text-xs text-gray-700 mt-0.5">23,106.43 <span class="text-xs text-red-500">(-0.86%)</span></div>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+        <div class="text-xs text-gray-500 mb-1">미국채 10년 / 30년 금리</div>
+        <div class="text-sm font-bold text-gray-900">4.84% <span class="text-xs text-blue-500">(-0.41%)</span></div>
+        <div class="text-xs text-gray-700 mt-0.5">5.24% <span class="text-xs text-red-500">(+0.02%)</span></div>
+      </div>
+      <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+        <div class="text-xs text-gray-500 mb-1">USD/KRW / VIX</div>
+        <div class="text-sm font-bold text-gray-900">1,339.16원 <span class="text-xs text-red-500">(+1.12%)</span></div>
+        <div class="text-xs text-gray-700 mt-0.5">25.40 <span class="text-xs text-red-500">(+3.34%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 카드 3: 시장별 포지션 스코어링 및 점수 -->
+  <div class="bg-white rounded-2xl p-5 shadow-sm mb-4 border border-gray-100">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="text-base font-bold text-gray-900">퀀트 스코어링 및 국면 진단</h3>
+      <div class="bg-red-100 text-red-700 font-bold text-xs px-2.5 py-1 rounded-full">종합 점수: 32점 (방어 모드)</div>
+    </div>
+    <div class="space-y-3">
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-gray-600">글로벌 매크로 환경 (금리/환율)</span>
+          <span class="font-bold text-gray-800">30 / 100</span>
+        </div>
+        <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+          <div class="bg-red-500 h-2 rounded-full" style="width: 30%"></div>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">원/달러 환율 1,339.16원 급등 및 미 30년채 금리 5.24% 고점 유지로 인한 외국인 자금 유출 압력 증가</p>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-gray-600">시장 변동성 및 수급 (VIX/선물)</span>
+          <span class="font-bold text-gray-800">25 / 100</span>
+        </div>
+        <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+          <div class="bg-red-500 h-2 rounded-full" style="width: 25%"></div>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">VIX 25.40 상승 및 S&P500 선물(-1.97%), 나스닥 선물(-1.28%) 하락으로 추가 변동성 확대 가능성 높음</p>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-gray-600">밸류에이션 및 기술적 지지력</span>
+          <span class="font-bold text-gray-800">40 / 100</span>
+        </div>
+        <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+          <div class="bg-orange-500 h-2 rounded-full" style="width: 40%"></div>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">코스피 5,010.04 급낙에 따른 단기 기술적 투매 발생, 코스닥(+1.44%) 상대적 견조하나 전반적 시장 하방 압력 지속</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 카드 4: Portfolio A (일반계좌) 추천 비중 -->
+  <div class="bg-white rounded-2xl p-5 shadow-sm mb-4 border border-gray-100">
+    <div class="flex justify-between items-center mb-3">
+      <div>
+        <h3 class="text-base font-bold text-gray-900">Portfolio A: 일반 계좌 전략</h3>
+        <p class="text-xs text-gray-500">레버리지/인버스 활용 가능, 총합 100%</p>
+      </div>
+      <span class="bg-gray-100 text-gray-700 text-xs px-2.5 py-1 rounded-lg font-semibold">전략: 하방 헷지 및 현금 확보</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="space-y-2">
+        <div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg text-xs">
+          <span class="text-gray-700">코스피 200 레버리지</span>
+          <span class="font-bold text-gray-900">0.0%</span>
+        </div>
+        <div class="flex justify-between items-center p-2 bg-red-50 rounded-lg text-xs border border-red-100">
+          <span class="text-red-700 font-medium">코스피 200 인버스</span>
+          <span class="font-bold text-red-700">15.0%</span>
+        </div>
+        <div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg text-xs">
+          <span class="text-gray-700">코스닥 150 레버리지</span>
+          <span class="font-bold text-gray-900">0.0%</span>
+        </div>
+        <div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg text-xs">
+          <span class="text-gray-700">코스닥 150 인버스</span>
+          <span class="font-bold text-gray-900">0.0%</span>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg text-xs">
+          <span class="text-gray-700">나스닥 100 레버리지</span>
+          <span class="font-bold text-gray-900">0.0%</span>
+        </div>
+        <div class="flex justify-between items-center p-2 bg-red-50 rounded-lg text-xs border border-red-100">
+          <span class="text-red-700 font-medium">나스닥 100 인버스</span>
+          <span class="font-bold text-red-700">10.0%</span>
+        </div>
+        <div class="flex justify-between items-center p-2 bg-blue-50 rounded-lg text-xs border border-blue-100">
+          <span class="text-blue-700 font-bold">현금 관망 (대기자금)</span>
+          <span class="font-bold text-blue-700">75.0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-3 p-3 bg-gray-50 rounded-xl text-xs text-gray-600">
+      <span class="font-bold text-gray-800">퀀트 매칭 가이드:</span> 변동성 지수(VIX 25.40) 진정 및 환율 하향 안정화 확인 전까지 대규모 현금(75%)을 유지합니다. 국내외 지수 추가 조정에 대비하여 코스피200 인버스(15%) 및 나스닥100 인버스(10%)를 조합해 포트폴리오 전체 델타를 음수~중립으로 유지합니다.
+    </div>
+  </div>
+
+  <!-- 카드 5: Portfolio B (퇴직연금 DC/IRP) 추천 비중 -->
+  <div class="bg-white rounded-2xl p-5 shadow-sm mb-4 border border-gray-100">
+    <div class="flex justify-between items-center mb-3">
+      <div>
+        <h3 class="text-base font-bold text-gray-900">Portfolio B: 퇴직연금 (DC/IRP) 전략</h3>
+        <p class="text-xs text-gray-500">위험자산 최대 70% 제한, 레버리지/인버스 금지</p>
+      </div>
+      <span class="bg-blue-100 text-blue-700 text-xs px-2.5 py-1 rounded-lg font-semibold">위험자산 비중: 40.0% (안전)</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <div class="text-xs font-bold text-gray-500 mb-2">위험자산군 (총 40.0%)</div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg text-xs">
+            <span class="text-gray-700">코스피 200 ETF</span>
+            <span class="font-bold text-gray-900">10.0%</span>
+          </div>
+          <div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg text-xs">
+            <span class="text-gray-700">코스닥 150 ETF</span>
+            <span class="font-bold text-gray-900">10.0%</span>
+          </div>
+          <div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg text-xs">
+            <span class="text-gray-700">나스닥 100 ETF</span>
+            <span class="font-bold text-gray-900">20.0%</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs font-bold text-gray-500 mb-2">안전자산군 (총 60.0%)</div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center p-2 bg-emerald-50 rounded-lg text-xs border border-emerald-100">
+            <span class="text-emerald-700 font-bold">미국채 30년 ETF</span>
+            <span class="font-bold text-emerald-700">40.0%</span>
+          </div>
+          <div class="flex justify-between items-center p-2 bg-blue-50 rounded-lg text-xs border border-blue-100">
+            <span class="text-blue-700 font-bold">대기 현금 / 원금보장형</span>
+            <span class="font-bold text-blue-700">20.0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-3 p-3 bg-gray-50 rounded-xl text-xs text-gray-600">
+      <span class="font-bold text-gray-800">퀀트 매칭 가이드:</span> 규제 룰을 준수하여 위험자산 비중을 40%로 축소 편성했습니다. 미국 30년 국채 금리가 5.24%로 고점 영역에 위치함에 따라, 미국채 30년 ETF 비중을 40%까지 확대하여 인플레이션 및 금리 하락 전환 시 강력한 쿠폰 수익과 자본 이득을 동시 추구합니다.
+    </div>
+  </div>
+
+  <!-- 카드 6: 분할 매수/매도 가격 타점 및 액션 플랜 -->
+  <div class="bg-white rounded-2xl p-5 shadow-sm mb-4 border border-gray-100">
+    <h3 class="text-base font-bold text-gray-900 mb-3">구체적 매매 타점 및 실행 플랜</h3>
+    <div class="space-y-2 text-xs">
+      <div class="p-3 bg-gray-50 rounded-xl">
+        <div class="font-bold text-gray-800 mb-1">1. 코스피 200 지수 분할 대응 타점</div>
+        <div class="text-gray-600">현재 코스피200 765.87 지수대에서는 신규 진입을 자제합니다. 750선 미만 진입 시 레버리지 매수 전환을 검토하며, 780선 회복 시 인버스 포지션을 순차적으로 청산합니다.</div>
+      </div>
+      <div class="p-3 bg-gray-50 rounded-xl">
+        <div class="font-bold text-gray-800 mb-1">2. 미 국채 30년 금리 기반 분할 매수 타점</div>
+        <div class="text-gray-600">미 국채 30년 금리 5.20% 이상 구간(현재 5.24%)은 매력적인 고금리 매수 구간입니다. 퇴직연금 계좌 내 미국채 30년 ETF를 3회에 걸쳐 균등 분할 매수 진행합니다.</div>
+      </div>
+      <div class="p-3 bg-gray-50 rounded-xl">
+        <div class="font-bold text-gray-800 mb-1">3. 환율 및 변동성 리스크 관리 리트리거 조건</div>
+        <div class="text-gray-600">원/달러 환율이 1,320원 이하로 내려오고 VIX 지수가 20 미만으로 안정을 찾을 경우, 일반계좌 현금 비중(75%)을 줄이고 나스닥100 및 코스피200 대표 ETF 비중을 30% 이상으로 재배치합니다.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script type="application/json" id="backtest-json">
+{
+  "summary": "VIX 25.40 돌파와 환율 급등에 따른 현금 비중 확대 및 미 국채 30년 고금리 분할매수 전략",
+  "portfolio_a": {
+    "kospi200_lev_weight": 0.0,
+    "kospi200_inv_weight": 15.0,
+    "kosdaq150_lev_weight": 0.0,
+    "kosdaq150_inv_weight": 0.0,
+    "nasdaq100_lev_weight": 0.0,
+    "nasdaq100_inv_weight": 10.0,
+    "cash_weight": 75.0
+  },
+  "portfolio_b": {
+    "kospi200_weight": 10.0,
+    "kosdaq150_weight": 10.0,
+    "nasdaq100_weight": 20.0,
+    "us_treasury_30y_weight": 40.0,
+    "dc_irp_cash_weight": 20.0
+  }
+}
+</script>
+        </div>
+        
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="text-center text-[11px] text-slate-400 mt-8 mb-4">
+        Last Updated: 2026-12-16 07:00 • Powered by GitHub Pages & Gemini AI
+    </footer>
+    
+    <!-- CSV를 읽어서 차트를 그려주는 자바스크립트 -->
+    <script src="../html/quant-chart2.js"></script>
+    
+</body>
+</html>
