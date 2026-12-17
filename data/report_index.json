@@ -4901,5 +4901,25 @@
             "us_treasury_30y_weight": 30.0,
             "dc_irp_cash_weight": 10.0
         }
+    },
+    "2026-12-18 07:00.html": {
+        "date": "2026-12-18",
+        "summary": "VIX 20선 안정을 바탕으로 한 나스닥·코스피 안도 랠리 포착 및 미국채 30년 5.36% 고금리 락인 분할 매수 전략",
+        "portfolio_a": {
+            "kospi200_lev_weight": 15.0,
+            "kospi200_inv_weight": 0.0,
+            "kosdaq150_lev_weight": 10.0,
+            "kosdaq150_inv_weight": 0.0,
+            "nasdaq100_lev_weight": 35.0,
+            "nasdaq100_inv_weight": 0.0,
+            "cash_weight": 40.0
+        },
+        "portfolio_b": {
+            "kospi200_weight": 20.0,
+            "kosdaq150_weight": 10.0,
+            "nasdaq100_weight": 40.0,
+            "us_treasury_30y_weight": 20.0,
+            "dc_irp_cash_weight": 10.0
+        }
     }
 }
