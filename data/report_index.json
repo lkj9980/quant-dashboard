@@ -5021,5 +5021,25 @@
             "us_treasury_30y_weight": 25.0,
             "dc_irp_cash_weight": 5.0
         }
+    },
+    "2026-12-20 07:00.html": {
+        "date": "2026-12-20",
+        "summary": "미 국채 10년물 5% 임박 및 선물 지수 급락에 따른 하방 리스크 관리와 미국채 30년물 고금리 바벨 전략",
+        "portfolio_a": {
+            "kospi200_lev_weight": 0.0,
+            "kospi200_inv_weight": 15.0,
+            "kosdaq150_lev_weight": 0.0,
+            "kosdaq150_inv_weight": 10.0,
+            "nasdaq100_lev_weight": 0.0,
+            "nasdaq100_inv_weight": 25.0,
+            "cash_weight": 50.0
+        },
+        "portfolio_b": {
+            "kospi200_weight": 10.0,
+            "kosdaq150_weight": 5.0,
+            "nasdaq100_weight": 20.0,
+            "us_treasury_30y_weight": 50.0,
+            "dc_irp_cash_weight": 15.0
+        }
     }
 }
