@@ -5001,5 +5001,25 @@
             "us_treasury_30y_weight": 25.0,
             "dc_irp_cash_weight": 10.0
         }
+    },
+    "2026-12-19 15:55.html": {
+        "date": "2026-12-19",
+        "summary": "VIX 급락 속 미국 기술주 모멘텀 추종 및 5.3%대 미 30년 채권 분할 매수 포지셔닝",
+        "portfolio_a": {
+            "kospi200_lev_weight": 10.0,
+            "kospi200_inv_weight": 0.0,
+            "kosdaq150_lev_weight": 15.0,
+            "kosdaq150_inv_weight": 0.0,
+            "nasdaq100_lev_weight": 25.0,
+            "nasdaq100_inv_weight": 0.0,
+            "cash_weight": 50.0
+        },
+        "portfolio_b": {
+            "kospi200_weight": 15.0,
+            "kosdaq150_weight": 15.0,
+            "nasdaq100_weight": 40.0,
+            "us_treasury_30y_weight": 25.0,
+            "dc_irp_cash_weight": 5.0
+        }
     }
 }
