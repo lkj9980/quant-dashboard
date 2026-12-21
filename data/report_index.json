@@ -5101,5 +5101,25 @@
             "us_treasury_30y_weight": 25.0,
             "dc_irp_cash_weight": 5.0
         }
+    },
+    "2026-12-21 15:55.html": {
+        "date": "2026-12-21",
+        "summary": "VIX 폭락 속 위험선호 심리 극대화, 국채 금리 상단 구간을 활용한 채권 및 주식 최적 자산배분",
+        "portfolio_a": {
+            "kospi200_lev_weight": 0.0,
+            "kospi200_inv_weight": 0.0,
+            "kosdaq150_lev_weight": 0.0,
+            "kosdaq150_inv_weight": 0.0,
+            "nasdaq100_lev_weight": 20.0,
+            "nasdaq100_inv_weight": 0.0,
+            "cash_weight": 20.0
+        },
+        "portfolio_b": {
+            "kospi200_weight": 30.0,
+            "kosdaq150_weight": 10.0,
+            "nasdaq100_weight": 30.0,
+            "us_treasury_30y_weight": 20.0,
+            "dc_irp_cash_weight": 10.0
+        }
     }
 }
