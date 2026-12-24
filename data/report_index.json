@@ -5201,5 +5201,25 @@
             "us_treasury_30y_weight": 20.0,
             "dc_irp_cash_weight": 10.0
         }
+    },
+    "2026-12-25 07:00.html": {
+        "date": "2026-12-25",
+        "summary": "미국채 30년 금리 5.43% 고점 분할매수 및 KOSDAQ 인버스 헤지를 병행하는 나스닥 주도주 집중 전략",
+        "portfolio_a": {
+            "kospi200_lev_weight": 20.0,
+            "kospi200_inv_weight": 0.0,
+            "kosdaq150_lev_weight": 0.0,
+            "kosdaq150_inv_weight": 10.0,
+            "nasdaq100_lev_weight": 30.0,
+            "nasdaq100_inv_weight": 0.0,
+            "cash_weight": 40.0
+        },
+        "portfolio_b": {
+            "kospi200_weight": 25.0,
+            "kosdaq150_weight": 5.0,
+            "nasdaq100_weight": 40.0,
+            "us_treasury_30y_weight": 25.0,
+            "dc_irp_cash_weight": 5.0
+        }
     }
 }
