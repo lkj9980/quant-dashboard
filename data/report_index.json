@@ -5461,5 +5461,25 @@
             "us_treasury_30y_weight": 35.0,
             "dc_irp_cash_weight": 15.0
         }
+    },
+    "2026-12-31 15:55.html": {
+        "date": "2026-12-31",
+        "summary": "VIX 급등 및 미국채 고금리 여파 속 코스닥 강세 모멘텀 활용 및 안전자산(미국채30년) 분할 매수 전략",
+        "portfolio_a": {
+            "kospi200_lev_weight": 0.0,
+            "kospi200_inv_weight": 0.0,
+            "kosdaq150_lev_weight": 25.0,
+            "kosdaq150_inv_weight": 0.0,
+            "nasdaq100_lev_weight": 0.0,
+            "nasdaq100_inv_weight": 15.0,
+            "cash_weight": 60.0
+        },
+        "portfolio_b": {
+            "kospi200_weight": 15.0,
+            "kosdaq150_weight": 25.0,
+            "nasdaq100_weight": 20.0,
+            "us_treasury_30y_weight": 30.0,
+            "dc_irp_cash_weight": 10.0
+        }
     }
 }
